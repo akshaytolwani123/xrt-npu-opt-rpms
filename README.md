@@ -16,6 +16,14 @@ Some other notes:
 - If you try to use this in docker make sure the sebool container_use_devices is true
 - Make sure to do ``` source /opt/xilinx/xrt/setup.sh ``` or setup.csh if you use csh
 - If import pyxrt fails make sure you have the .so of the correct python version in /opt/xilinx/xrt/python and have sourced setup.sh/setup.csh to set the correct PYTHONPATH
-
-
+ 
+Build deps
+```
+sudo dnf install -y git openssl jq wget python3.12 gcc-c++ cmake \
+rpm-build curl-devel boost-devel rapidjson-devel libdrm-devel \
+ocl-icd-devel ncurses-devel protobuf-devel python3.12-devel gtest-devel \
+libuuid-devel systemtap-sdt-devel libstdc++-static \
+glibc-static python3-pybind11 dkms kernel-headers kernel-devel-matched
+```
+Note: ocl-icd conflicted with OpenCL-ICD-Loader as of a few months before writing this article. I had install ocl-icd-devel with dnf --allowerasing and havent had issues on my system by doing so
 
