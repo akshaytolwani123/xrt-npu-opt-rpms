@@ -5,9 +5,10 @@ mkdir packages/xdna-driver/
 mkdir packages/xdna-driver/kmod
 mkdir packages/xdna-driver/nokmod
 
-git clone --recurse-submodules https://github.com/amd/xdna-driver.git
+git clone https://github.com/amd/xdna-driver.git
 cd xdna-driver
-git checkout --recurse-submodules 2.21.75
+git checkout 2.21.75
+git submodule update --init --recursive
 
 cd xrt/build/
 ./build.sh -npu -opt
