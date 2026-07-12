@@ -7,8 +7,12 @@ mkdir packages/xdna-driver/nokmod
 
 git clone https://github.com/amd/xdna-driver.git
 cd xdna-driver
-git checkout 2.21.75
 git submodule update --init --recursive
+
+tmpdir=$(mktemp -d)
+ln -s "$(command -v cmake)" "$tmpdir/cmake3"
+
+export PATH="$tmpdir:$PATH"
 
 cd xrt/build/
 ./build.sh -npu -opt
@@ -43,3 +47,5 @@ cp Release/*.rpm ../../packages/xdna-driver/kmod/
 for rpm in Release/*.rpm; do
     cp "$rpm" "../../packages/xdna-driver/nokmod/$(basename "$rpm" .rpm)-nokmod.rpm"
 done
+
+rm -rf "$tmpdir"
